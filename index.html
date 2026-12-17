@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Halde Vase · Aurel</title>
+  <meta name="description" content="The Halde Vase is the only thing we make. It is thrown by hand, glazed in a mix we make in the studio and fired twice, the second time to 1,240°C." />
+  <meta name="theme-color" content="#F2EDE4" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body class="is-loading">
+
+  <!-- ───────────── Preloader ───────────── -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__mark"><em>Aurel</em></p>
+      <div class="loader__line"><span></span></div>
+      <p class="loader__meta"><span>Warming the kiln</span><span class="loader__temp" data-temp>20°C</span></p>
+    </div>
+  </div>
+
+
+  <!-- ───────────── WebGL image layer (gallery) ───────────── -->
+  <canvas class="gl-layer" aria-hidden="true"></canvas>
+
+  <!-- ───────────── Header ───────────── -->
+  <div class="notice">
+    <p>Batch No. 07 is open &nbsp;·&nbsp; <strong data-remaining>312</strong> of 400 remain &nbsp;·&nbsp; Ships in 7 to 10 days</p>
+  </div>
+
+  <header class="nav" data-nav>
+    <a href="#top" class="nav__logo" aria-label="Aurel, home"><em>Aurel</em></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#vase" class="link">The Vase</a>
+      <a href="#making" class="link">The Making</a>
+      <a href="#particulars" class="link">Particulars</a>
+      <a href="#reviews" class="link">Reviews</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="#journal" class="link nav__hide-sm">Studio Letters</a>
+      <button class="nav__bag" data-bag-open aria-label="Open bag">
+        Bag <span class="nav__count" data-bag-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="vase">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-intro>The Halde Vase &nbsp;·&nbsp; Batch No. 07</p>
+          <h1 class="hero__title" data-intro-split>One vase. <em>Made properly.</em></h1>
+          <p class="hero__lede" data-intro>
+            We make exactly one thing. The Halde is thrown by hand, dipped in a glaze we mix ourselves and fired twice, the second time to 1,240°C. It is made to stand on your table for the next fifty years.
+          </p>
+
+          <div class="buy" id="buy" data-intro>
+            <div class="buy__row">
+              <div>
+                <p class="buy__name">Halde Vase, <span data-glaze-name>Bone</span></p>
+                <p class="buy__rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 &nbsp;<a href="#reviews" class="link link--muted">1,286 reviews</a></p>
+              </div>
+              <p class="buy__price">$145</p>
+            </div>
+
+            <fieldset class="glazes">
+              <legend class="glazes__legend">Glaze: <span data-glaze-desc>A milky satin that warms in low light.</span></legend>
+              <div class="glazes__list" role="radiogroup" aria-label="Choose a glaze">
+                <button class="swatch is-active" role="radio" aria-checked="true"  data-glaze="bone"  style="--c:#E6DDCD"><span class="sr">Bone</span></button>
+                <button class="swatch"           role="radio" aria-checked="false" data-glaze="ash"   style="--c:#9F9C95"><span class="sr">Ash</span></button>
+                <button class="swatch"           role="radio" aria-checked="false" data-glaze="ember" style="--c:#A9583A"><span class="sr">Ember</span></button>
+                <button class="swatch"           role="radio" aria-checked="false" data-glaze="tide"  style="--c:#3B5859"><span class="sr">Tide</span></button>
+              </div>
+            </fieldset>
+
+            <button class="btn btn--solid btn--wide" data-add data-magnetic>
+              <span class="btn__label">Add to bag</span>
+              <span class="btn__price">$145</span>
+            </button>
+
+            <ul class="buy__assure">
+              <li>Free shipping &amp; 60‑day returns</li>
+              <li>Free mending, as often as it takes</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-stage>
+          <p class="hero__glaze-word" aria-hidden="true"><em data-glaze-word>Bone</em></p>
+          <p class="hero__hint" aria-hidden="true"><span></span> Drag to turn</p>
+        </div>
+      </div>
+
+      <a href="#manifesto" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ───────────── Marquee ───────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Thrown by hand</span><i>✦</i><span>Glaze‑fired at 1,240°C</span><i>✦</i><span>Glazes mixed in‑house</span><i>✦</i><span>Four hundred per batch</span><i>✦</i><span>Free mending, as often as it takes</span><i>✦</i>
+        <span>Thrown by hand</span><i>✦</i><span>Glaze‑fired at 1,240°C</span><i>✦</i><span>Glazes mixed in‑house</span><i>✦</i><span>Four hundred per batch</span><i>✦</i><span>Free mending, as often as it takes</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ───────────── Manifesto ───────────── -->
+    <section class="manifesto" id="manifesto">
+      <p class="label reveal">Why only one</p>
+      <p class="manifesto__text" data-words>
+        We used to make forty things. Most of them were fine. So we stopped, and spent three years making <em>this one vase</em> as well as we possibly could.
+      </p>
+      <div class="manifesto__sign reveal">
+        <p>Ines &amp; Tomas Halde</p>
+        <p class="muted">Founders, at the wheel since 2011</p>
+      </div>
+    </section>
+
+    <!-- ───────────── The Making (particles) ───────────── -->
+    <section class="making" id="making" data-making>
+      <div class="making__pin">
+        <canvas class="making__canvas" aria-hidden="true"></canvas>
+
+        <header class="making__head">
+          <p class="label label--light">The Making</p>
+          <p class="making__kiln"><span class="muted">Kiln</span> <span data-kiln>20°C</span></p>
+        </header>
+
+        <ol class="making__steps">
+          <li class="step is-active">
+            <p class="step__num">01 · Wedged</p>
+            <h3 class="step__title">Two kilos of <em>river stoneware.</em></h3>
+            <p class="step__body">Dug from a single pit in Lehigh County and kneaded until it forgets it was ever in a bag.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">02 · Thrown</p>
+            <h3 class="step__title">Six minutes <em>on the wheel.</em></h3>
+            <p class="step__body">Centered, opened and pulled up by hand. Most of us took four years to learn how.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">03 · Bisque‑fired</p>
+            <h3 class="step__title">The first fire, <em>1,000°C.</em></h3>
+            <p class="step__body">Clay becomes ceramic: hard, pale and still porous, ready to drink in its glaze.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">04 · Glazed</p>
+            <h3 class="step__title">Dipped once, <em>by hand.</em></h3>
+            <p class="step__body">In whichever glaze you chose above. The drips are intentional, mostly.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">05 · Fired</p>
+            <h3 class="step__title">A forty‑eight‑hour firing, <em>peaking at 1,240°C.</em></h3>
+            <p class="step__body">It comes out watertight and rings clear when you tap it.</p>
+          </li>
+        </ol>
+
+        <div class="making__rail" aria-hidden="true">
+          <span class="making__rail-fill" data-rail></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Gallery ───────────── -->
+    <section class="gallery" id="journal">
+      <header class="section-head">
+        <p class="label reveal">Where it lives</p>
+        <h2 class="display" data-split>It asks for <em>very little.</em></h2>
+        <p class="section-head__body reveal">Fill it with a few dried stems, or leave it empty. We shaped the Halde to look finished on its own, and a little better with whatever you bring home.</p>
+      </header>
+
+      <div class="gallery__grid">
+        <figure class="g g--a">        
+          <div class="media" data-gl><img src="assets/img/home-ash.jpg" alt="The Halde Vase in Ash glaze with dried flowers on a wooden side table by a window" loading="lazy" width="1400" height="1875" /></div>
+          <figcaption><span class="muted">01</span> Ash, by the window.</figcaption>
+        </figure>
+        <figure class="g g--b">        
+          <div class="media" data-gl><img src="assets/img/home-ember-matte.jpg" alt="The Halde Vase in Ember glaze with dried wheat and seed heads on a farmhouse kitchen table" loading="lazy" width="1400" height="1875" /></div>
+          <figcaption><span class="muted">02</span> Ember, at the kitchen table.</figcaption>
+        </figure>
+        <figure class="g g--c">        
+          <div class="media" data-gl><img src="assets/img/home-bone-matte.jpg" alt="The Halde Vase in Bone glaze holding white flowers on an oak sideboard beside a linen armchair" loading="lazy" width="1400" height="1875" /></div>
+          <figcaption><span class="muted">03</span> Bone, in the reading corner.</figcaption>
+        </figure>
+        <figure class="g g--d">        
+          <div class="media" data-gl><img src="assets/img/home-tide-matte.jpg" alt="The Halde Vase in Tide glaze with a dried bouquet on a walnut cabinet" loading="lazy" width="1400" height="1875" /></div>
+          <figcaption><span class="muted">04</span> Tide, holding the last of the garden.</figcaption>
+        </figure>
+        <figure class="g g--e">
+          <div class="media" data-gl><img src="assets/img/wheel-wide.jpg" alt="Clay-covered hands shaping a vessel on a potter's wheel" loading="lazy" width="2400" height="1019" /></div>
+          <figcaption><span class="muted">05</span> Pulling up the walls on the wheel.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────────── Particulars ───────────── -->
+    <section class="particulars" id="particulars">
+      <div class="particulars__drawing">
+        <svg class="drawing" data-drawing viewBox="0 0 400 520" role="img" aria-label="Technical drawing of the Halde Vase: 24 cm tall, 17 cm at the shoulder"></svg>
+      </div>
+
+      <div class="particulars__copy">
+        <p class="label reveal">The particulars</p>
+        <h2 class="display" data-split>Sizes, materials <em>and care.</em></h2>
+
+        <dl class="figures">
+          <div class="reveal"><dt>Height</dt><dd>24<small>cm</small></dd></div>
+          <div class="reveal"><dt>At the shoulder</dt><dd>17<small>cm</small></dd></div>
+          <div class="reveal"><dt>In the hand</dt><dd>1.4<small>kg</small></dd></div>
+          <div class="reveal"><dt>Per batch</dt><dd>400</dd></div>
+        </dl>
+
+        <div class="accordion" data-accordion>
+          <details open>
+            <summary>Materials <span class="plus"></span></summary>
+            <div class="accordion__body"><p>Mid‑fire stoneware from a single clay pit in Lehigh County, Pennsylvania. Lead‑free glazes, mixed in the studio from wood ash, feldspar and iron oxide. The foot is left bare, so you can feel the clay it began as.</p></div>
+          </details>
+          <details>
+            <summary>Care <span class="plus"></span></summary>
+            <div class="accordion__body"><p>Fully watertight and dishwasher‑safe, though it will thank you for a hand wash. Change the water every few days and it should comfortably outlive all of us.</p></div>
+          </details>
+          <details>
+            <summary>Shipping <span class="plus"></span></summary>
+            <div class="accordion__body"><p>Free across the US, $18 elsewhere, with duties included at checkout. Every vase is packed in molded paper pulp with no foam or plastic, and leaves the studio within 7 to 10 days.</p></div>
+          </details>
+          <details>
+            <summary>Returns <span class="plus"></span></summary>
+            <div class="accordion__body"><p>You can return it within sixty days for any reason. We'll send you the label.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Promise ───────────── -->
+    <section class="promise">
+      <svg class="promise__crack" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path data-crack d="M-10 210 C 90 200, 140 238, 220 226 S 330 168, 410 186 L 470 214 C 520 236, 560 190, 640 196 S 760 252, 820 236 L 880 206 C 940 178, 1010 222, 1080 210 S 1170 186, 1215 194" />
+        <path data-crack class="thin" d="M410 186 C 430 150, 455 132, 470 96" />
+        <path data-crack class="thin" d="M820 236 C 838 270, 846 300, 872 330" />
+      </svg>
+      <div class="promise__inner">
+        <p class="label label--gold reveal">Made to be kept</p>
+        <h2 class="display display--light" data-split>Chip it? <em>Send it home.</em></h2>
+        <p class="promise__body reveal">If your Halde chips, cracks or meets a curious cat, send it back to the studio. We'll mend it by hand with gold‑dusted lacquer and return it at no cost, for as long as the studio is open.</p>
+        <a href="#faq" class="link link--light reveal">How mending works →</a>
+      </div>
+    </section>
+
+    <!-- ───────────── Reviews ───────────── -->
+    <section class="reviews" id="reviews">
+      <header class="reviews__head">
+        <p class="label reveal">From 1,286 reviews</p>
+        <h2 class="display" data-split><em>4.9</em> out of five.</h2>
+      </header>
+
+      <div class="reviews__list">
+        <blockquote class="review reveal">
+          <p>“Bought one for me and then another for my mum. She rang the day it arrived to say it's the nicest thing in her house.”</p>
+          <footer><span>Hannah R., Leeds</span><span class="review__glaze"><i style="--c:#A9583A"></i>Ember</span></footer>
+        </blockquote>
+        <blockquote class="review reveal">
+          <p>“Heavier than I expected, in a good way. Most weeks it just has one supermarket tulip in it and it still looks like I tried.”</p>
+          <footer><span>Daniel O., Brooklyn</span><span class="review__glaze"><i style="--c:#E6DDCD"></i>Bone</span></footer>
+        </blockquote>
+        <blockquote class="review reveal">
+          <p>“Mine arrived with a glaze drip down one side, so I wrote to ask if it was a flaw. They replied, ‘That's the fingerprint.’”</p>
+          <footer><span>Priya S., Toronto</span><span class="review__glaze"><i style="--c:#3B5859"></i>Tide</span></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="faq" id="faq">
+      <div class="faq__intro">
+        <p class="label reveal">Questions</p>
+        <h2 class="display" data-split>Asked, <em>and answered.</em></h2>
+        <p class="muted reveal">If your question isn't here, write to <a class="link" href="mailto:studio@aurel.example">studio@aurel.example</a>. Someone at the studio replies within a day.</p>
+      </div>
+      <div class="accordion accordion--lg" data-accordion>
+        <details>
+          <summary>Why do you only make one thing? <span class="plus"></span></summary>
+          <div class="accordion__body"><p>Making one thing properly turned out to be a full‑time job. Our hours go into clay and glaze, and every vase is thrown by the same hands and fired in the same kiln.</p></div>
+        </details>
+        <details>
+          <summary>Is every vase identical? <span class="plus"></span></summary>
+          <div class="accordion__body"><p>No, and we wouldn't want them to be. Each is thrown by hand, so heights vary by a few millimeters and every glaze runs its own way.</p></div>
+        </details>
+        <details>
+          <summary>How does mending work? <span class="plus"></span></summary>
+          <div class="accordion__body"><p>Email us a photo and we'll send a prepaid box. We repair the break with lacquer and gold dust, using kintsugi, the Japanese method of mending, and mail it back within three weeks. There is no charge, and no limit on how many times.</p></div>
+        </details>
+        <details>
+          <summary>Will there be other glazes? <span class="plus"></span></summary>
+          <div class="accordion__body"><p>Each winter we release one seasonal glaze in a batch of a hundred. Studio Letters subscribers hear first, and it usually goes within a week.</p></div>
+        </details>
+        <details>
+          <summary>Do you ship internationally? <span class="plus"></span></summary>
+          <div class="accordion__body"><p>Yes, to 32 countries. Duties are included at checkout, so you won't get a customs bill on delivery.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ───────────── Final CTA ───────────── -->
+    <section class="closing" id="reserve">
+      <p class="label label--light reveal">Batch No. 07</p>
+      <h2 class="closing__title" data-split>There will only be <em>four hundred.</em></h2>
+      <div class="batch reveal">
+        <div class="batch__bar"><span style="--p:.22"></span></div>
+        <p class="batch__meta"><span><strong data-remaining>312</strong> remain</span><span>Next batch: spring 2027</span></p>
+      </div>
+      <div class="closing__actions reveal">
+        <a href="#vase" class="btn btn--light" data-magnetic><span class="btn__label">Choose your glaze</span><span class="btn__price">$145</span></a>
+      </div>
+
+      <form class="letters reveal" data-letters>
+        <label for="email" class="letters__label">Studio Letters: one email a month from the studio, with first word on new glazes.</label>
+        <div class="letters__field">
+          <input id="email" type="email" required placeholder="Your email address" autocomplete="email" />
+          <button type="submit" aria-label="Subscribe">Subscribe <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ───────────── Footer ───────────── -->
+  <footer class="footer">
+    <div class="footer__cols">
+      <div>
+        <p class="footer__h">The Studio</p>
+        <p class="muted">14 Mill Race Road<br>Kempton, Pennsylvania<br>Open Saturdays, 10 to 4</p>
+      </div>
+      <div>
+        <p class="footer__h">Help</p>
+        <a class="link" href="#particulars">Care guide</a>
+        <a class="link" href="#particulars">Shipping</a>
+        <a class="link" href="#particulars">Returns</a>
+        <a class="link" href="#faq">Mending</a>
+      </div>
+      <div>
+        <p class="footer__h">Elsewhere</p>
+        <a class="link" href="#">Instagram</a>
+        <a class="link" href="#">Pinterest</a>
+        <a class="link" href="#journal">Studio Letters</a>
+      </div>
+    </div>
+    <p class="footer__mark" aria-hidden="true"><em>Aurel</em></p>
+    <div class="footer__base">
+      <p>© 2026 Aurel Studio</p>
+      <p>One vase, made properly.</p>
+      <p>Kempton, Pennsylvania</p>
+    </div>
+  </footer>
+
+  <!-- ───────────── Sticky buy bar ───────────── -->
+  <div class="buybar" data-buybar>
+    <div class="buybar__item">
+      <i class="buybar__swatch" data-buybar-swatch></i>
+      <p><span>Halde Vase</span> <span class="muted" data-glaze-name>Bone</span></p>
+    </div>
+    <button class="btn btn--solid btn--sm" data-add><span class="btn__label">Add to bag</span><span class="btn__price">$145</span></button>
+  </div>
+
+  <!-- ───────────── Bag drawer ───────────── -->
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer__scrim" data-bag-close></div>
+    <aside class="drawer__panel" role="dialog" aria-label="Your bag">
+      <header class="drawer__head">
+        <p>Your bag</p>
+        <button class="link" data-bag-close>Close</button>
+      </header>
+      <div class="drawer__body" data-bag-list>
+        <p class="drawer__empty muted">Your bag is empty.</p>
+      </div>
+      <footer class="drawer__foot">
+        <p class="drawer__total"><span>Subtotal</span><span data-bag-total>$0</span></p>
+        <p class="muted small">Shipping is free in the US and $18 elsewhere, with duties included.</p>
+        <button class="btn btn--solid btn--wide"><span class="btn__label">Checkout</span><span aria-hidden="true">→</span></button>
+      </footer>
+    </aside>
+  </div>
+
+</body>
+</html>
